@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+        <title>Pro Weather Dashboard</title>
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    </head>
+    <body class="dark-theme"> 
+        
+        <header class="app-header">
+            <div class="header-content">
+                <h2>Weather Dynamics</h2>
+                <button id="themeToggleBtn" title="Toggle Light/Dark Mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="weather-container">
+                <h1>Current Weather</h1>
+                
+                <div class="search-group">
+                    <div class="search-box">
+                        <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off" />
+                        <div id="autocompleteResults" class="autocomplete-results"></div> 
+                        
+                        <button id="searchbtn" title="Search">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        </button>
+                    </div>
+                    <button id="geoLocationBtn" title="Get My Location Weather">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-map-pin"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </button>
+                </div>
+
+                <div class="controls">
+                    <button id="unitToggleBtn" data-unit="metric">Switch to °F</button>
+                </div>
+
+                <div id="weatherResult" class="weather-result">
+                    <p class="placeholder-text">Enter a city or use "My Location" to start.</p>
+                </div>
+            </div>
+            
+            <div class="forecast-section">
+                <h2 id="forecastHeader" style="display:none;">5-Day Forecast</h2>
+                <div id="forecastContainer" class="forecast-container">
+                    </div>
+            </div>
+        </main>
+        
+        <script src="script.js"></script>
+    </body>
+</html>`
