@@ -51,6 +51,13 @@ const advisoryMessages = {
         activity: "Perfect conditions for a long walk, running, or outdoor sports without worrying about sunburn."
     }
 };
+function debounce(func, delay) {
+    let timer;
+    return function (...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => func.apply(this, args), delay);
+    };
+}
 
 // --- EVENT LISTENERS ---
 searchBtn.addEventListener("click", () => {
@@ -75,7 +82,7 @@ cityInput.addEventListener("keypress", (e) => {
     }
 });
 
-cityInput.addEventListener('input', handleAutocomplete);
+cityInput.addEventListener('input', debounce(handleAutocomplete, 300));
 cityInput.addEventListener('keydown', handleKeyNavigation); // NEW: Keyboard listener
 
 unitToggleBtn.addEventListener("click", toggleUnit);
